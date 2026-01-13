@@ -1,7 +1,7 @@
 
 package CPAN::DistnameInfo;
 
-$VERSION = "0.12";
+$VERSION = '0.12';
 use strict;
 
 sub distname_info {
@@ -19,7 +19,7 @@ sub distname_info {
     )+)(.*)
   $/xs or return ($file,undef,undef);
 
-  if ($dist =~ /-undef\z/ and ! length $version) {
+  if ($dist =~ /-undef\z/ and not length $version) {
     $dist =~ s/-undef\z//;
   }
 
@@ -46,7 +46,7 @@ sub distname_info {
   $dist =~ s{\.pm$}{};
 
   $version = $1
-    if !length $version and $dist =~ s/-(\d+\w)$//;
+    if not length $version and $dist =~ s/-(\d+\w)$//;
 
   $version = $1 . $version
     if $version =~ /^\d+$/ and $dist =~ s/-(\w+)$//;
@@ -85,9 +85,9 @@ sub new {
   ($info{filename} = $distfile) =~ s,^(((.*?/)?authors/)?id/)?([A-Z])/(\4[A-Z])/(\5[-A-Z0-9]*)/,,
     and $info{cpanid} = $6;
 
-  if ($distfile =~ m,([^/]+)\.(tar\.(?:g?z|bz2|xz)|zip|tgz)$,i) { # support more ?
+  if ($distfile =~ m,([^/]+?)(?:\.(tar\.(?:g?z|bz2|xz)|zip|tgz))?$,i) { # support more ?
     $info{distvname} = $1;
-    $info{extension} = $2;
+    $info{extension} = $2 if defined $2;
   }
 
   @info{qw(dist version beta)} = distname_info($info{distvname});
@@ -196,7 +196,7 @@ The extracted version
 
 Graham Barr <gbarr@pobox.com>
 
-=head1 COPYRIGHT 
+=head1 COPYRIGHT
 
 Copyright (c) 2003 Graham Barr. All rights reserved. This program is
 free software; you can redistribute it and/or modify it under the same

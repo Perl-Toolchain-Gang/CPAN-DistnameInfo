@@ -1,10 +1,10 @@
 
-use Test::More tests => 269;
+use Test::More tests => 276;
 use Data::Dumper;
 
 use CPAN::DistnameInfo;
 
-local $/ ="";
+local $/ = '';
 
 while(<DATA>) {
   chomp;
@@ -277,7 +277,7 @@ CPAN/authors/id/R/RJ/RJBS/Dist-Zilla-2.100860-TRIAL.tar.gz
 	dist		Dist-Zilla
 	maturity	developer
 	distvname	Dist-Zilla-2.100860-TRIAL
-	version		2.100860-TRIAL
+	version		2.100860
 	cpanid		RJBS
 	extension	tar.gz
 
@@ -289,3 +289,10 @@ CPAN/authors/id/M/MI/MINGYILIU/Bio-ASN1-EntrezGene-1.10-withoutworldwriteables.t
 	version		1.10
 	cpanid		MINGYILIU
 	extension	tar.gz
+
+Foo-Bar-v1.0.2-TRIAL7
+	filename	Foo-Bar-v1.0.2-TRIAL7
+	dist		Foo-Bar
+	maturity	developer
+	distvname	Foo-Bar-v1.0.2-TRIAL7
+	version		v1.0.2
