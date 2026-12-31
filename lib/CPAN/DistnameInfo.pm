@@ -64,6 +64,17 @@ sub distname_info {
       $dev = 1 if (($1 > 6 and $1 & 1) or ($2 and $2 >= 50)) or $3;
     }
     elsif ($version =~ /\d\D\d+_\d/ or $version =~ s/-TRIAL[0-9]*$//) {
+      # 2026-12-31 Joy Ziteng https://github.com/Perl-Toolchain-Gang/CPAN-DistnameInfo
+      # Issue #9 asked for a final decision on whether -TRIAL stays in the
+      # version. It is stripped here, for two reasons:
+      #   - this is what 14e7ea8 («in a trial release, -TRIAL is not part of
+      #     the version») intended, with maturity carrying the information
+      #     instead;
+      #   - version.pm rejects the retained form ("2.100860-TRIAL" is an
+      #     invalid version), so a consumer that feeds ->version into
+      #     version.pm — the usual thing to do — needs the stripped form.
+      # The perl-* branch above keeps its marker; that is a separate, older
+      # rule for perl core releases and t/path.t already expects it.
       $dev = 1;
     }
   }
